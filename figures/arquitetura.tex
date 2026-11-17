@@ -1,6 +1,7 @@
-% English version of ufal-tesis/tesis/Cap04/figuras/arquitetura_sistema.tex
-% (Figure 4.1 of the thesis): architecture of the evaluated system, in four
-% panels, in the visual style of Xonto-RAG's overview figure (Wang et al., 2026).
+% Arquitetura do sistema avaliado, em quatro painéis.
+% Gramática visual inspirada na figura de visão geral de Xonto-RAG
+% (Wang et al., 2026): painéis numerados com fundo pastel, mini-grafos e
+% setas largas entre etapas; cores da paleta da tese (estilo-visual.tex).
 \begin{tikzpicture}[
   x=1cm, y=1cm, font=\sffamily\footnotesize,
   painel/.style={rounded corners=9pt, line width=0.8pt, draw=black!35},
@@ -32,13 +33,13 @@
 % ============================== 1. Construção da amostra e dos rótulos
 \begin{scope}
 \node[num] at (0.42,-0.42) {1};
-\node[titulo] at (0.82,-0.42) {Sample construction};
+\node[titulo] at (0.82,-0.42) {Construção da amostra};
 % funil: faixas cada vez mais estreitas
 \foreach \i/\w/\cor/\rot in {
-    0/6.7/vNeutro!85/{\faDatabase\ \ Corpus: 3,757 records, 6,405 visits},
-    1/5.9/vAmbar!30/{\faFilter\ \ Regular-expression screening},
-    2/5.1/vAmbar!45/{\faRobot\ \ LLM-assisted screening},
-    3/4.3/vAmbar!62/{\faUserMd\ \ Manual annotation (second opinion)}}{
+    0/6.7/vNeutro!85/{\faDatabase\ \ Corpus: 3.757 prontuários, 6.405 atendimentos},
+    1/5.9/vAmbar!30/{\faFilter\ \ Triagem por expressões regulares},
+    2/5.1/vAmbar!45/{\faRobot\ \ Triagem por LLM},
+    3/4.3/vAmbar!62/{\faUserMd\ \ Anotação manual (segunda opinião)}}{
   \pgfmathsetmacro{\yt}{-0.85-\i*0.60}
   \pgfmathsetmacro{\yb}{\yt-0.53}
   \pgfmathsetmacro{\wb}{\w-0.8}
@@ -48,18 +49,18 @@
 }
 \draw[seta] ({\PW/2},-3.22) -- ({\PW/2},-3.47);
 \node[caixa, draw=vAmbar!80!black, text width=6.2cm, font=\sffamily\scriptsize] at ({\PW/2},-3.92)
-  {\textbf{537 records} with ground-truth labels\\[1pt]
+  {\textbf{537 prontuários} com rótulos de referência\\[1pt]
    \tikz[baseline=-0.6ex]{\foreach \k/\c in {0/vAzul,1/vVerde,2/vLaranja,3/vAmbar,4/vRoxo,5/vVermelho,6/vTeal,7/vCinza}{\fill[\c] (\k*0.32,0) circle (1.1mm);}}
-   \ \ eight diseases (multilabel)};
+   \ \ oito doenças (multirrótulo)};
 \end{scope}
 
 % ======================================================= 2. Indexação (GraphRAG)
 \begin{scope}[xshift={(\PW+\GX)*1cm}]
 \node[num] at (0.42,-0.42) {2};
-\node[titulo] at (0.82,-0.42) {GraphRAG indexing};
-\node[caixa, draw=vAzul!75!black, text width=1.95cm, font=\sffamily\scriptsize] (pt)  at (1.25,-1.15) {\textit{Prompt}\\tuning};
-\node[caixa, draw=vAzul!75!black, text width=1.95cm, font=\sffamily\scriptsize] (seg) at (3.78,-1.15) {Chunking\\5,541 text units};
-\node[caixa, draw=vAzul!75!black, text width=1.95cm, font=\sffamily\scriptsize] (ext) at (6.30,-1.15) {Entities and\\relations (LLM)};
+\node[titulo] at (0.82,-0.42) {Indexação pelo GraphRAG};
+\node[caixa, draw=vAzul!75!black, text width=1.95cm, font=\sffamily\scriptsize] (pt)  at (1.25,-1.15) {Ajuste de\\\textit{prompts}};
+\node[caixa, draw=vAzul!75!black, text width=1.95cm, font=\sffamily\scriptsize] (seg) at (3.78,-1.15) {Segmentação\\5.541 unidades};
+\node[caixa, draw=vAzul!75!black, text width=1.95cm, font=\sffamily\scriptsize] (ext) at (6.30,-1.15) {Entidades e\\relações (LLM)};
 \draw[seta] (pt) -- (seg); \draw[seta] (seg) -- (ext);
 % mini-grafo com três comunidades (achatado na vertical)
 \begin{scope}[shift={(0.35,-1.90)}, yscale=0.60]
@@ -73,32 +74,32 @@
                 (c1)--(c2) (c1)--(c3) (c2)--(c4) (c3)--(c4) (c2)--(c3);
   \draw[aresta, dashed, black!35] (a2)--(b1) (a4)--(c1) (b3)--(c2);
 \end{scope}
-\node[align=center, rotulo] at (1.85,-4.08) {Graph: 26,966 entities,\\88,347 relations};
+\node[align=center, rotulo] at (1.85,-4.08) {Grafo: 26.966 entidades,\\88.347 relações};
 \draw[seta] (ext.south) -- ++(0,-0.20) -| (2.45,-1.97);
 % hierarquia de Leiden
 \begin{scope}[shift={(4.75,-1.95)}]
-  \node[rotulo, anchor=east] at (0.05,0) {level 0};
-  \node[rotulo, anchor=east] at (0.05,-0.58) {level 1};
-  \node[rotulo, anchor=east] at (0.05,-1.16) {level 2};
+  \node[rotulo, anchor=east] at (0.05,0) {nível 0};
+  \node[rotulo, anchor=east] at (0.05,-0.58) {nível 1};
+  \node[rotulo, anchor=east] at (0.05,-1.16) {nível 2};
   \node[no, fill=vNeutro, draw=black!55, minimum size=3.4mm] (r) at (1.35,0) {};
   \node[na, minimum size=3mm] (h1) at (0.65,-0.58) {}; \node[nl, minimum size=3mm] (h2) at (1.35,-0.58) {}; \node[nv, minimum size=3mm] (h3) at (2.05,-0.58) {};
   \foreach \k/\x/\s in {1/0.40/na, 2/0.90/na, 3/1.20/nl, 4/1.55/nl, 5/1.85/nv, 6/2.30/nv}{\node[\s, minimum size=2.2mm] (t\k) at (\x,-1.16) {};}
   \draw[aresta] (r)--(h1) (r)--(h2) (r)--(h3) (h1)--(t1) (h1)--(t2) (h2)--(t3) (h2)--(t4) (h3)--(t5) (h3)--(t6);
-  \node[rotulo] at (1.35,-1.45) {$\vdots$ up to level 6};
+  \node[rotulo] at (1.35,-1.45) {$\vdots$ até o nível 6};
 \end{scope}
-\node[align=center, rotulo] at (5.80,-4.08) {Leiden communities\\and community reports};
+\node[align=center, rotulo] at (5.80,-4.08) {Comunidades de Leiden\\e resumos de comunidade};
 \draw[seta] (3.32,-2.75) -- (3.82,-2.75);
 \end{scope}
 
 % ======================================================= 3. Consulta (S1 a S8)
 \begin{scope}[yshift={-(\PH+\GY)*1cm}]
 \node[num] at (0.42,-0.42) {3};
-\node[titulo] at (0.82,-0.42) {Query: systems S1 to S8};
-\node[caixa, draw=vVerde!75!black, text width=1.95cm, font=\sffamily\scriptsize] (pr) at (1.22,-1.55) {\faFileMedical\ \ Patient record\\{\tiny up to 8,000 characters}};
-\node[caixa, draw=vVerde!75!black, text width=1.95cm, font=\sffamily\scriptsize] (pp) at (1.22,-2.60) {\faAlignLeft\ \ Extraction\\{\tiny \textit{prompt}, version 3}};
+\node[titulo] at (0.82,-0.42) {Consulta: sistemas S1 a S8};
+\node[caixa, draw=vVerde!75!black, text width=1.95cm, font=\sffamily\scriptsize] (pr) at (1.22,-1.55) {\faFileMedical\ \ Prontuário\\{\tiny até 8.000 caracteres}};
+\node[caixa, draw=vVerde!75!black, text width=1.95cm, font=\sffamily\scriptsize] (pp) at (1.22,-2.60) {\faAlignLeft\ \ \textit{Prompt}\\{\tiny de extração}};
 % grade modo x nível
 \begin{scope}[shift={(2.62,-0.90)}]
-  \node[rotulo] at (2.175,0.02) {community level};
+  \node[rotulo] at (2.175,0.02) {nível de comunidade};
   \node[font=\sffamily\scriptsize\bfseries] at (1.75,-0.28) {1};
   \node[font=\sffamily\scriptsize\bfseries] at (2.60,-0.28) {2};
   \foreach \j/\m/\c/\a/\b/\op in {1/basic/modoBasic/S1/S2/1, 2/local/modoLocal/S3/S4/1, 3/global/modoGlobal/S5/S6/0.4, 4/drift/modoDrift/S7/S8/1}{
@@ -115,23 +116,23 @@
 \node[font=\ttfamily\tiny, text=black!70, anchor=north] at (llm.south) {gpt-oss-120b};
 \draw[seta] (5.64,-2.03) -- (llm.west);
 \node[fill=vVermelho!75, text=white, rounded corners=2pt, align=left, inner sep=3.5pt, font=\sffamily\scriptsize] at ({\PW/2},-3.97)
-  {\textbf{Question:} which of the eight liver diseases are\\documented as present in this patient record?};
+  {\textbf{Pergunta:} quais das oito doenças hepáticas estão\\documentadas como presentes neste prontuário?};
 \end{scope}
 
 % ======================================================= 4. Extração e avaliação
 \begin{scope}[xshift={(\PW+\GX)*1cm}, yshift={-(\PH+\GY)*1cm}]
 \node[num] at (0.42,-0.42) {4};
-\node[titulo] at (0.82,-0.42) {Extraction and evaluation};
+\node[titulo] at (0.82,-0.42) {Extração e avaliação};
 \node[caixa, draw=black!45, text width=3.25cm, align=left, font=\ttfamily\tiny] (resp) at (1.95,-1.62)
-  {{\sffamily\scriptsize\bfseries Model answer}\\[2pt] <RESPOSTA>\\ Cirrose hepática: \textquotedblleft\ldots\textquotedblright\\ Hipertensão portal: \textquotedblleft\ldots\textquotedblright\\ </RESPOSTA>};
+  {{\sffamily\scriptsize\bfseries Resposta do modelo}\\[2pt] <RESPOSTA>\\ Cirrose hepática: ``\ldots''\\ Hipertensão portal: ``\ldots''\\ </RESPOSTA>};
 \node[caixa, draw=vRoxo!75!black, text width=2.75cm, font=\sffamily\scriptsize] (parser) at (5.75,-1.62)
-  {\faCogs\ \textbf{Deterministic}\\\textbf{parser}\\[1pt]{\tiny\color{black!65}canonical names and negation}};
+  {\faCogs\ \textbf{\textit{Parser}}\\determinístico\\[1pt]{\tiny\color{black!65}nomes canônicos e negação}};
 \draw[seta] (resp) -- (parser);
 \node[caixa, draw=vRoxo!75!black, text width=6.75cm, align=left, font=\sffamily\scriptsize] (aval) at ({\PW/2},-3.45)
-  {\textbf{Predicted diseases} $\times$ \textbf{ground-truth labels}\\[1pt]
-   \faChartBar\ \ multilabel metrics (EM, P, R, F1)\\
-   \faFlask\ \ hypotheses H1 to H4 on \textit{drift} mode\\
-   \faSearch\ \ qualitative analysis of errors and of the graph};
+  {\textbf{Doenças previstas} $\times$ \textbf{rótulos de referência}\\[1pt]
+   \faChartBar\ \ métricas multirrótulo (EM, P, R, F1)\\
+   \faFlask\ \ hipóteses H1 a H4 sobre o modo \textit{drift}\\
+   \faSearch\ \ análise qualitativa de erros e do grafo};
 \draw[seta] (parser.south) -- (parser.south |- aval.north);
 \end{scope}
 \end{tikzpicture}

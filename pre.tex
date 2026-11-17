@@ -1,16 +1,13 @@
 % !TeX program = xelatex
 \documentclass[9pt]{beamer}
-\usepackage[szu,en]{collegeBeamer}
+\usepackage[szu,pt]{collegeBeamer}
 
-% `fontspec` (used below for the \cascadia monospace font in the author's
-% email) only works under XeTeX/LuaTeX -- it throws a fatal error under
-% pdfTeX. Some setups (e.g. Overleaf, if the compiler is set to pdfLaTeX
-% and ignores the "% !TeX program = xelatex" magic comment on line 1) still
-% compile this file with pdflatex, so \cascadia is defined conditionally:
-% a real custom font under XeTeX/LuaTeX, a plain \ttfamily fallback under
-% pdfTeX (which also needs inputenc/fontenc for the accented characters
-% used elsewhere, e.g. "Maceió", since pdfTeX is not UTF-8-native like
-% XeTeX/LuaTeX).
+% `fontspec` (usado abaixo para a fonte monoespaçada \cascadia do e-mail do autor)
+% só funciona sob XeTeX/LuaTeX e gera erro fatal sob pdfTeX. Algumas configurações
+% (por exemplo, o Overleaf com o compilador em pdfLaTeX, ignorando o comentário
+% "% !TeX program = xelatex" da linha 1) ainda compilam com pdflatex; por isso
+% \cascadia é definida de forma condicional: uma fonte própria sob XeTeX/LuaTeX e
+% \ttfamily sob pdfTeX, que também precisa de inputenc/fontenc para os acentos.
 \usepackage{iftex}
 \ifxetex
     \usepackage{fontspec}
@@ -29,9 +26,10 @@
         \newcommand{\cascadia}{\ttfamily}
     \fi
 \fi
+\usepackage[brazilian]{babel}
 \usetikzlibrary{positioning,arrows.meta}
 
-% palette, mode colours and table macros shared with the thesis
+% paleta, cores dos modos de busca e macros de tabela compartilhadas com a monografia
 \input{palette}
 
 % cartões claros na cor do tema (perguntas de pesquisa, lacunas, comparação de trechos)
@@ -51,28 +49,26 @@
   fontupper=\small\raggedright\color{black!80},
   title={#2}, attach title to upper={\par\vskip4pt}, fonttitle=\bfseries\color{#1}}
 
-% biblatex: reuses relevant entries from tesis/Ref/SampleReferences.bib (copied into
-% referencias.bib inside presentation/, without touching the original .bib in tesis/)
+% biblatex: reaproveita entradas de tesis/Ref/SampleReferences.bib (copiadas para
+% referencias.bib, sem alterar o .bib original da monografia)
 \usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
 \addbibresource{referencias.bib}
 
-\renewcommand{\qaStr}{\textsl{Thank you for your attention! \\ Questions and comments are welcome.}}
+\definecolor{hrefcol}{RGB}{55, 50, 204}
 
-\definecolor{hrefcol}{RGB}{55, 50, 204} % Example: blue color
-
-% one panel of the 'Eight Target Diseases' frame (image + caption)
+% um painel do slide "As oito doenças avaliadas" (imagem + legenda)
 \newcommand{\disease}[2]{\begin{minipage}[t]{0.19\textwidth}\centering\includegraphics[width=\linewidth]{figures/diseases/#1}\\[1pt]{\scriptsize #2}\end{minipage}}
 
-% meta-data
+% metadados
 \title{
-{\large\color{blue!60!black}\textbf{Computer Science}}\\[0.8em]
-Extraction and longitudinal \\
-monitoring of clinical information\\
-in hepatology using GraphRAG
+{\large\color{blue!60!black}\textbf{Ciência da Computação}}\\[0.8em]
+Extração e monitoramento longitudinal \\
+de informações clínicas em\\
+hepatologia com GraphRAG
 }
-% the theme's title-page template always appends "\\" after \insertsubtitle;
-% an empty subtitle makes that "\\" have nothing to end, causing a LaTeX error,
-% so a near-invisible placeholder (thin space) is used instead of leaving it undefined
+% o modelo da página de título sempre acrescenta "\\" depois de \insertsubtitle;
+% com subtítulo vazio, esse "\\" não tem linha para terminar e gera erro, por isso
+% usa-se um marcador quase invisível (espaço fino) em vez de deixá-lo indefinido
 \subtitle{\,}
 
 \author{
@@ -80,67 +76,68 @@ Matheus Ryan da Silva Nascimento\\
 {\footnotesize\cascadia\href{mailto:mrysn@ic.ufal.br}{mrysn@ic.ufal.br}}}
 
 \date{
-Maceió, Brazil\\
-November 2026
+Maceió, Brasil\\
+Dezembro de 2026
 }
 
-% document body
+% corpo do documento
 \begin{document}
 
     \maketitle
 
-    \section{Introduction}
+    \section{Introdução}
 
-    \begin{frame}{Context and Motivation}
+    \begin{frame}{Contexto e Motivação}
         \begin{columns}[T,totalwidth=0.95\textwidth]
             \begin{column}{0.47\textwidth}
                 \small
                 \begin{itemize}
                     \itemsep2pt
-                    \item Liver diseases: a major global public-health problem (cirrhosis, viral hepatitis, hepatocellular carcinoma) \cite{sousa2023}
-                    \item In Brazil, chronic hepatitis mortality has been rising in the North/Northeast (2001--2020) \cite{sousa2023}
-                    \item Around 80\% of medical data is unstructured \cite{kong2019}; diagnosis and follow-up rely on free-text records \cite{schneider2023}
-                    \item Lack of computational tools hinders systematic analysis of this text \cite{hou2014}
+                    \item Doenças hepáticas: grave problema de saúde pública mundial (cirrose, hepatites virais, carcinoma hepatocelular) \cite{sousa2023}
+                    \item No Brasil, a mortalidade por hepatites crônicas aumentou no Norte e no Nordeste (2001--2020) \cite{sousa2023}
+                    \item Cerca de 80\% dos dados médicos não são estruturados \cite{kong2019}; diagnóstico e acompanhamento dependem de prontuários em texto livre \cite{schneider2023}
+                    \item A falta de ferramentas computacionais dificulta a análise sistemática desse texto \cite{hou2014}
                 \end{itemize}
             \end{column}
             \begin{column}{0.51\textwidth}
                 \centering
-                {\scriptsize\bfseries Why clinical free text is hard (fictional note)}\par\vskip3pt
-                \input{figures/clinical_note.tex}
+                {\scriptsize\bfseries Por que o texto clínico é difícil (evolução fictícia)}\par\vskip3pt
+                \input{figures/nota_clinica.tex}
             \end{column}
         \end{columns}
     \end{frame}
 
-    \begin{frame}{The Eight Target Diseases}
+    \begin{frame}{As Oito Doenças Avaliadas}
         \centering
-        \disease{a_esteatose}{(a) Hepatic steatosis}\hspace{0.035\textwidth}
-        \disease{b_hepatite_b}{(b) Hepatitis B}\hspace{0.035\textwidth}
-        \disease{c_hepatite_c}{(c) Hepatitis C}\hspace{0.035\textwidth}
-        \disease{d_cirrose}{(d) Cirrhosis}\\[3pt]
-        \disease{e_esquistossomose}{(e) Schistosomiasis}\hspace{0.035\textwidth}
-        \disease{f_hipertensao_portal}{(f) Portal hypertension}\hspace{0.035\textwidth}
-        \disease{g_hda}{(g) Upper GI bleeding}\hspace{0.035\textwidth}
-        \disease{h_pbe}{(h) Ascites (SBP)}
-        \vskip2pt
-        {\footnotesize Causes (a--c) $\to$ cirrhosis (d) and schistosomiasis (e) $\to$ portal hypertension (f) $\to$ decompensations (g, h)\par}
-        \figsource{Wikimedia Commons: (a) NIEHS/NIH, (b) CDC/E. Palmer, (c) Catanese et al., (e) CDC: public domain; (d) CDC/E. P. Ewing Jr., CC0; (f) Yang and Chen, NEJM 2005; (g) Jeremias, CC BY-SA 4.0; (h) J. Heilman, CC BY-SA 3.0}
+        \disease{a_esteatose}{(a) Esteatose hepática}\hspace{0.035\textwidth}
+        \disease{b_hepatite_b}{(b) Hepatite B}\hspace{0.035\textwidth}
+        \disease{c_hepatite_c}{(c) Hepatite C}\hspace{0.035\textwidth}
+        \disease{d_cirrose}{(d) Cirrose}\\[3pt]
+        \disease{e_esquistossomose}{(e) Esquistossomose}\hspace{0.035\textwidth}
+        \disease{f_hipertensao_portal}{(f) Hipertensão portal}\hspace{0.035\textwidth}
+        \disease{g_hda}{(g) HDA}\hspace{0.035\textwidth}
+        \disease{h_pbe}{(h) Ascite (PBE)}
+        \vskip0pt
+        {\footnotesize Causas (a--c) $\to$ cirrose (d) e esquistossomose (e) $\to$ hipertensão portal (f) $\to$ descompensações (g, h)\par}
+        {\scriptsize HDA: hemorragia digestiva alta; PBE: peritonite bacteriana espontânea\par}
+        \figsource{Wikimedia Commons: (a) NIEHS/NIH, (b) CDC/E. Palmer, (c) Catanese et al., (e) CDC: domínio público; (d) CDC/E. P. Ewing Jr., CC0; (f) Yang e Chen, NEJM 2005; (g) Jeremias, CC BY-SA 4.0; (h) J. Heilman, CC BY-SA 3.0}
     \end{frame}
 
-    \begin{frame}{NLP, RAG, and GraphRAG}
+    \begin{frame}{PLN, RAG e GraphRAG}
         \small
         \begin{itemize}
             \itemsep1pt
-            \item NLP has advanced in gastroenterology/hepatology, including with LLMs, but still faces abbreviations and clinical jargon \cite{stammers2025,shahab2024}
-            \item Tools like ChatGPT help synthesize medical information, with limitations in accuracy and bias \cite{dave2023}
-            \item \textbf{RAG}: retrieval integrated with LLM-based generation \cite{gao2024}
-            \item \textbf{GraphRAG}: LLMs + knowledge graphs -- models hierarchies and complex relations between clinical entities \cite{edge2024}
-            \item Effectiveness depends on the task, graph quality, and community-detection strategy \cite{xiang2025}
+            \item O PLN avançou em gastroenterologia e hepatologia, inclusive com LLMs, mas ainda enfrenta abreviações e jargão clínico \cite{stammers2025,shahab2024}
+            \item Ferramentas como o ChatGPT ajudam a sintetizar informação médica, com limitações de precisão e vieses \cite{dave2023}
+            \item \textbf{RAG}: recuperação de informação integrada à geração por LLM \cite{gao2024}
+            \item \textbf{GraphRAG}: LLMs + grafos de conhecimento, que modelam hierarquias e relações complexas entre entidades clínicas \cite{edge2024}
+            \item A eficácia depende da tarefa, da qualidade do grafo e da estratégia de detecção de comunidades \cite{xiang2025}
         \end{itemize}
         \vskip0.3em
-        \centering\footnotesize\ctextbf{Gap: GraphRAG in health has been evaluated on synthetic records, medical QA or outcome prediction \cite{baptista2025,wu2025,kare2025} -- not yet on identifying diseases in real Brazilian-Portuguese records, nor comparing its search modes and community levels}
+        \centering\footnotesize\ctextbf{Lacuna: em saúde, o GraphRAG foi avaliado com prontuários sintéticos, perguntas e respostas médicas ou predição de desfechos \cite{baptista2025,wu2025,kare2025}, e ainda não na identificação de doenças em prontuários reais em português, nem com a comparação entre seus modos de busca e níveis de comunidade}
     \end{frame}
 
-    \begin{frame}{Background: Large Language Models}
+    \begin{frame}{Fundamentos: Modelos de Linguagem de Grande Porte}
         \begin{columns}[c,totalwidth=0.95\textwidth]
             \begin{column}{0.36\textwidth}
                 \centering
@@ -151,133 +148,133 @@ November 2026
                 \small
                 \begin{itemize}
                     \itemsep3pt
-                    \item Built on the \textbf{Transformer}: stacked self-attention + feed-forward layers, parallel over the sequence \cite{vaswani2017}
-                    \item Knowledge is \textbf{parametric}: frozen in the weights, updated only by retraining
-                    \item \textbf{Hallucination}: fluent but unsupported content \cite{ji2023} -- proposing treatments for fictional advanced-cancer cases, four LLMs reached F1 of only 0.04--0.19 against an expert \cite{benary2023}
+                    \item Baseados no \textbf{Transformer}: camadas empilhadas de autoatenção e \textit{feed-forward}, processadas em paralelo sobre a sequência \cite{vaswani2017}
+                    \item Conhecimento \textbf{paramétrico}: fixado nos pesos e atualizado só por novo treinamento
+                    \item \textbf{Alucinação}: conteúdo fluente, mas sem respaldo \cite{ji2023}; ao propor tratamentos para casos fictícios de câncer avançado, quatro LLMs obtiveram F1 de apenas 0,04 a 0,19 em relação a um especialista \cite{benary2023}
                 \end{itemize}
                 \vskip0.3em
-                \centering\footnotesize\ctextbf{Reliable external knowledge is a precondition for clinical use}
+                \centering\footnotesize\ctextbf{Conhecimento externo confiável é pré-requisito para o uso clínico}
             \end{column}
         \end{columns}
     \end{frame}
 
-    \begin{frame}{Background: Retrieval-Augmented Generation}
+    \begin{frame}{Fundamentos: Geração Aumentada por Recuperação}
         \begin{center}
             \resizebox{!}{0.56\textheight}{\input{figures/rag.tex}}
-            \figsource{based on \textcite{lewis2020}}
+            \figsource{com base em \textcite{lewis2020}}
         \end{center}
         \small
-        Answers are grounded in retrieved evidence, but vector similarity does not model relations between entities: \emph{multi-hop} questions and corpus-wide synthesis are poorly served \cite{gao2024,edge2024}.
+        As respostas se apoiam em evidências recuperadas, mas a similaridade vetorial não modela relações entre entidades: perguntas \emph{multi-hop} e sínteses sobre todo o corpus ficam mal atendidas \cite{gao2024,edge2024}.
     \end{frame}
 
-    \begin{frame}{Background: Knowledge Graphs}
+    \begin{frame}{Fundamentos: Grafos de Conhecimento}
         \begin{columns}[c,totalwidth=0.95\textwidth]
             \begin{column}{0.60\textwidth}
                 \centering
-                \resizebox{!}{5.5cm}{\input{figures/kg.tex}}
-                \figsource{fictional data; data model adapted from \textcite{neo4j_patient_journey}}
+                \resizebox{!}{5.5cm}{\input{figures/grafo_conhecimento.tex}}
+                \figsource{dados fictícios; modelo de dados adaptado de \textcite{neo4j_patient_journey}}
             \end{column}
             \begin{column}{0.38\textwidth}
                 \small
                 \begin{itemize}
                     \itemsep3pt
-                    \item Entities + typed, directed relations: triples (subject, predicate, object) \cite{hogan2021}
-                    \item Properties carry date, certainty and \textbf{provenance}, letting a conclusion be traced back to its evidence
-                    \item Built automatically by an LLM (entity and relation extraction), at the cost of noise and duplicated entities
+                    \item Entidades e relações tipadas e dirigidas: triplas (sujeito, predicado, objeto) \cite{hogan2021}
+                    \item As propriedades guardam data, grau de certeza e \textbf{proveniência}, o que permite rastrear uma conclusão até a sua evidência
+                    \item Construído automaticamente por um LLM (extração de entidades e relações), ao custo de ruído e de entidades duplicadas
                 \end{itemize}
             \end{column}
         \end{columns}
     \end{frame}
 
-    \begin{frame}{Background: GraphRAG Search Modes}
+    \begin{frame}{Fundamentos: Modos de Busca do GraphRAG}
         \begin{columns}[c,totalwidth=0.95\textwidth]
             \begin{column}{0.55\textwidth}
                 \centering
-                \resizebox{\linewidth}{!}{\input{figures/search_modes.tex}}
+                \resizebox{\linewidth}{!}{\input{figures/modos_busca.tex}}
             \end{column}
             \begin{column}{0.43\textwidth}
                 \small
                 \begin{itemize}
                     \itemsep2pt
-                    \item Indexing: chunks $\to$ LLM-extracted entities/relations $\to$ \textbf{Leiden} community hierarchy \cite{traag2019} $\to$ community reports \cite{edge2024}
-                    \item \textcolor{modoBasic}{\textbf{basic}}: plain vector RAG
-                    \item \textcolor{modoLocal}{\textbf{local}}: entities and their neighbourhood
-                    \item \textcolor{modoGlobal}{\textbf{global}}: map-reduce over community reports
-                    \item \textcolor{modoDrift}{\textbf{drift}}: iterative global $\leftrightarrow$ local refinement; most complete, but many more LLM calls
+                    \item Indexação: segmentos $\to$ entidades e relações extraídas por LLM $\to$ hierarquia de comunidades de \textbf{Leiden} \cite{traag2019} $\to$ resumos de comunidade \cite{edge2024}
+                    \item \textcolor{modoBasic}{\textbf{basic}}: RAG vetorial tradicional
+                    \item \textcolor{modoLocal}{\textbf{local}}: entidades e sua vizinhança
+                    \item \textcolor{modoGlobal}{\textbf{global}}: \textit{map-reduce} sobre os resumos de comunidade
+                    \item \textcolor{modoDrift}{\textbf{drift}}: refinamento iterativo global $\leftrightarrow$ local; o mais completo, mas com muito mais chamadas ao LLM
                 \end{itemize}
             \end{column}
         \end{columns}
     \end{frame}
 
-    \begin{frame}{General Objective}
-        Evaluate \textbf{GraphRAG} as a multilabel classifier of liver diseases from real electronic health records, comparing its search modes and community-level configurations.
+    \begin{frame}{Objetivo Geral}
+        Avaliar o \textbf{GraphRAG} como classificador multirrótulo de doenças hepáticas em prontuários eletrônicos reais, comparando seus modos de busca e configurações de nível de comunidade.
 
         \vskip1.1em
-        {\color{maincolor}\bfseries Research questions}\par\vskip5pt
-        \begin{rqcard}{1}How can context summarization improve the analysis of relevant clinical information?\end{rqcard}
-        \begin{rqcard}{2}To what extent do the GraphRAG search mode and the community-detection granularity influence the correct identification of liver diseases documented in a patient record?\end{rqcard}
-        \begin{rqcard}{3}What are the limitations of integrating GraphRAG with unstructured clinical data (accuracy and relevance)?\end{rqcard}
+        {\color{maincolor}\bfseries Perguntas de pesquisa}\par\vskip5pt
+        \begin{rqcard}{1}Como a sumarização do contexto pode aprimorar a análise de informações clínicas relevantes?\end{rqcard}
+        \begin{rqcard}{2}Em que medida o modo de busca do GraphRAG e a granularidade da detecção de comunidades influenciam a identificação correta das doenças hepáticas documentadas em um prontuário?\end{rqcard}
+        \begin{rqcard}{3}Quais são as limitações da integração do GraphRAG com dados clínicos não estruturados (precisão e relevância)?\end{rqcard}
     \end{frame}
 
-    \begin{frame}{Specific Objectives}
+    \begin{frame}{Objetivos Específicos}
         \begin{itemize}
-            \item Build a labeled set of patient records for eight liver diseases, through a funnel of text-based screening, LLM-assisted screening, and manual annotation
-            \item Index the corpus with GraphRAG, tuning the entity/relation extraction prompt for hepatology, and build the community hierarchy via the Leiden algorithm
-            \item Develop and refine, across successive versions, the query prompt that extracts the documented diseases from the model's answer
-            \item Systematically evaluate the four GraphRAG search modes (\textit{basic}, \textit{local}, \textit{global}, \textit{drift}) at two community levels, via multilabel classification metrics and statistical tests, against the annotated ground truth
-            \item Investigate, via statistical tests and qualitative analysis, the mechanisms behind each search mode's correct and incorrect predictions, particularly \textit{drift}'s
+            \item Construir um conjunto rotulado de prontuários para oito doenças hepáticas, por um funil de triagem textual, triagem assistida por LLM e anotação manual
+            \item Indexar o corpus com o GraphRAG, ajustando o \textit{prompt} de extração de entidades e relações à hepatologia, e construir a hierarquia de comunidades pelo algoritmo de Leiden
+            \item Desenvolver e refinar, em versões sucessivas, o \textit{prompt} de consulta que extrai as doenças documentadas da resposta do modelo
+            \item Avaliar sistematicamente os quatro modos de busca do GraphRAG (\textit{basic}, \textit{local}, \textit{global} e \textit{drift}) em dois níveis de comunidade, por métricas de classificação multirrótulo e testes estatísticos, contra os rótulos de referência
+            \item Investigar, por testes estatísticos e análise qualitativa, os mecanismos dos acertos e erros de cada modo de busca, em especial do \textit{drift}
         \end{itemize}
     \end{frame}
 
-    \section{Related Work}
+    \section{Trabalhos Relacionados}
 
-    \begin{frame}{Why This Work Matters}
+    \begin{frame}{Relevância do Trabalho}
         \small
         \begin{itemize}
             \itemsep1pt
-            \item Liver diseases carry a heavy burden of hospitalizations and mortality; the literature points to the need for precision medicine in hepatology \cite{SABRIE2023350}
-            \item Free-text records remain underused: NLP already extracts useful information, but with low explainability \cite{omar2025}
-            \item Medical GraphRAG systems are emerging \cite{wu2025,wang2026}, but NLP + knowledge graphs + GraphRAG applied to hepatology, and prompt-engineering strategies for Brazilian-Portuguese clinical text, are still rare \cite{stammers2025}; recent Brazilian-Portuguese studies address LLM extraction, but not GraphRAG \cite{jesus2026,pereira2026}
+            \item As doenças hepáticas têm alto impacto em internações e mortalidade, e a literatura aponta a necessidade de medicina de precisão em hepatologia \cite{SABRIE2023350}
+            \item Os prontuários em texto livre seguem subaproveitados: o PLN já extrai informação útil, mas com baixa explicabilidade \cite{omar2025}
+            \item Surgem sistemas de GraphRAG médico \cite{wu2025,wang2026}, mas PLN + grafos de conhecimento + GraphRAG em hepatologia, e estratégias de engenharia de \textit{prompt} para texto clínico em português, ainda são raros \cite{stammers2025}; estudos recentes em português tratam da extração com LLMs, mas não do GraphRAG \cite{jesus2026,pereira2026}
         \end{itemize}
         \vskip0.2em
         \begin{columns}[T,totalwidth=\textwidth]
             \begin{column}{0.49\textwidth}
-                \begin{gapcard}{Gap 1 $\cdot$ Evaluation}Systematic evaluation of GraphRAG's search modes on real clinical text in Brazilian Portuguese, with human ground truth\end{gapcard}
+                \begin{gapcard}{Lacuna 1 $\cdot$ Avaliação}Avaliação sistemática dos modos de busca do GraphRAG sobre texto clínico real em português, com rótulos de referência humanos\end{gapcard}
             \end{column}
             \begin{column}{0.49\textwidth}
-                \begin{gapcard}{Gap 2 $\cdot$ Explanation}Statistical and qualitative characterization of why each search mode succeeds or fails, per disease\end{gapcard}
+                \begin{gapcard}{Lacuna 2 $\cdot$ Explicação}Caracterização estatística e qualitativa de por que cada modo de busca acerta ou erra, por doença\end{gapcard}
             \end{column}
         \end{columns}
     \end{frame}
 
-    \section{Methodology}
+    \section{Metodologia}
 
-    \begin{frame}{System Architecture}
+    \begin{frame}{Arquitetura do Sistema}
         \begin{center}
-            \resizebox{!}{5.75cm}{\input{figures/architecture.tex}}
+            \resizebox{!}{5.75cm}{\input{figures/arquitetura.tex}}
         \end{center}
         \vskip-0.4em
-        {\centering\scriptsize S5/S6 (\textit{global}) are greyed out: they could not be completed reliably.\par}
+        {\centering\scriptsize S5 e S6 (\textit{global}) aparecem esmaecidos: não puderam ser concluídos de forma confiável.\par}
     \end{frame}
 
-    \begin{frame}{Dataset and Ground Truth}
+    \begin{frame}{Base de Dados e Rótulos de Referência}
         \begin{itemize}
-            \item Clinical progress notes of liver-disease patients provided by UFAL's University Hospital (HU-UFAL): 3,757 records, 6,405 visits
-            \item Anonymized locally before any use, with a hybrid offline pipeline (regular expressions + local open-weight LLMs) \cite{aragao2026}
-            \item Ground truth built through a funnel: regular-expression screening \cite{ford2016} $\to$ LLM-assisted screening \cite{jin2024} $\to$ manual annotation (single annotator, the author)
-            \item 537 patient records, multilabel across eight liver diseases: cirrhosis, schistosomiasis, hepatitis B/C, steatosis, portal hypertension, upper GI bleeding, spontaneous bacterial peritonitis
-            \item 231 records (43\%) have two or more diseases; most frequent pairs: cirrhosis + portal hypertension (116) and schistosomiasis + portal hypertension (64)
-            \item Non-random sample, enriched by screening -- not meant to estimate epidemiological prevalence
+            \item Evoluções clínicas de pacientes hepatopatas cedidas pelo Hospital Universitário da UFAL (HU-UFAL): 3.757 prontuários e 6.405 atendimentos
+            \item Anonimizadas localmente antes de qualquer uso, por um \textit{pipeline} híbrido \textit{offline} (expressões regulares + LLMs de pesos abertos locais) \cite{aragao2026}
+            \item Rótulos de referência construídos por um funil: triagem por expressões regulares \cite{ford2016} $\to$ triagem assistida por LLM \cite{jin2024} $\to$ anotação manual (um único anotador, o autor)
+            \item 537 prontuários, multirrótulo, com oito doenças: cirrose, esquistossomose, hepatites B e C, esteatose, hipertensão portal, hemorragia digestiva alta (HDA) e peritonite bacteriana espontânea (PBE)
+            \item 231 prontuários (43\%) têm duas ou mais doenças; pares mais frequentes: cirrose + hipertensão portal (116) e esquistossomose + hipertensão portal (64)
+            \item Amostra não aleatória, enriquecida pela triagem: não se presta a estimar prevalência epidemiológica
         \end{itemize}
     \end{frame}
 
-    \begin{frame}{The Eight Systems}
+    \begin{frame}{Os Oito Sistemas}
         \begin{center}
         \small
         \renewcommand{\arraystretch}{1.2}
         \begin{tabular}{lcc}
             \toprule
-            \textbf{Search mode} & \textbf{Community level 1} & \textbf{Community level 2} \\
+            \textbf{Modo de busca} & \textbf{Nível de comunidade 1} & \textbf{Nível de comunidade 2} \\
             \midrule
             \chip{modoBasic}\textit{basic}   & S1 & S2 \\
             \chip{modoLocal}\textit{local}   & S3 & S4 \\
@@ -290,219 +287,219 @@ November 2026
         \small
         \begin{itemize}
             \itemsep1pt
-            \item Leiden hierarchy with 7 levels; level 0 discarded (46 communities, mean of 543.6 entities); levels 1 and 2 keep communities of bounded size \cite{hossain2026}, as in other two-level comparisons \cite{wang2026archrag}
-            \item A single query prompt asks the model to list \emph{all} diseases clearly documented as present (multilabel)
-            \item \texttt{gpt-oss-120b}, open weights, run locally for indexing and querying: health records are sensitive personal data under the LGPD \cite{brasil2018lgpd}
-            \item Multilabel metrics (F1 macro/micro, exact match); hypothesis tests on two groups to investigate \textit{drift}'s hits and errors
+            \item Hierarquia de Leiden com 7 níveis; nível 0 descartado (46 comunidades, média de 543,6 entidades); os níveis 1 e 2 mantêm comunidades de tamanho limitado \cite{hossain2026}, como em outras comparações em dois níveis \cite{wang2026archrag}
+            \item Um único \textit{prompt} de consulta pede ao modelo que liste \emph{todas} as doenças claramente documentadas como presentes (multirrótulo)
+            \item \texttt{gpt-oss-120b}, de pesos abertos, executado localmente na indexação e nas consultas: prontuários são dados pessoais sensíveis segundo a LGPD \cite{brasil2018lgpd}
+            \item Métricas multirrótulo (F1 macro e micro, correspondência exata); testes de hipótese entre dois grupos para investigar os acertos e erros do \textit{drift}
         \end{itemize}
     \end{frame}
 
-    \section{Results}
+    \section{Resultados}
 
-    \begin{frame}{Drift Wins on F1, But Not on Precision}
+    \begin{frame}{O Drift Vence em F1, mas Não em Precisão}
         \begin{center}
-            \resizebox{0.94\textwidth}{!}{\input{figures/f1_systems.tex}}
+            \resizebox{0.94\textwidth}{!}{\input{figures/f1_sistemas.tex}}
         \end{center}
         \small
         \begin{itemize}
             \itemsep1pt
-            \item \textit{Drift} has the highest macro F1 (S8: 0.798) -- driven by recall ($\sim$95\% vs.\ 59--67\%), at the cost of precision (65--71\% vs.\ 78--86\%)
+            \item O \textit{drift} tem o maior F1 macro (S8: 0,798), puxado pela revocação ($\sim$95\% contra 59\% a 67\%), ao custo da precisão (65\% a 71\% contra 78\% a 86\%)
         \end{itemize}
         \vskip0.1em
-        \centering\footnotesize\ctextbf{Drift behaves like a high-recall, lower-precision classifier}
+        \centering\footnotesize\ctextbf{O \textit{drift} se comporta como um classificador de alta revocação e precisão menor}
     \end{frame}
 
-    \begin{frame}{Per-Disease Pattern, at Both Community Levels}
+    \begin{frame}{Desempenho por Doença, nos Dois Níveis de Comunidade}
         \centering
-        {\scriptsize\bfseries Level 1}\par\vskip1pt
-        \resizebox{0.64\textwidth}{!}{\input{figures/f1_disease.tex}}\par\vskip2pt
-        {\scriptsize\bfseries Level 2}\par\vskip1pt
-        \resizebox{0.64\textwidth}{!}{\input{figures/f1_disease_l2.tex}}\par\vskip-2pt
+        {\scriptsize\bfseries Nível 1}\par\vskip1pt
+        \resizebox{0.64\textwidth}{!}{\input{figures/f1_doenca_nivel1.tex}}\par\vskip2pt
+        {\scriptsize\bfseries Nível 2}\par\vskip1pt
+        \resizebox{0.64\textwidth}{!}{\input{figures/f1_doenca_nivel2.tex}}\par\vskip-2pt
         \raggedright\footnotesize
         \begin{itemize}
             \itemsep0pt
-            \item \textbf{Indirect evidence} (cirrhosis, portal hypertension): largest \textit{drift} gain at both levels (18--23 points)
-            \item Hepatitis B and upper GI bleeding are exceptions \textbf{only at level 1}; at level 2, \textit{drift} is best for every disease
+            \item \textbf{Evidência indireta} (cirrose, hipertensão portal): maior ganho do \textit{drift} nos dois níveis (18 a 23 pontos)
+            \item Hepatite B e HDA são exceções \textbf{apenas no nível 1}; no nível 2, o \textit{drift} é o melhor em todas as doenças
         \end{itemize}
-        \figsource{best value per disease outlined; $\Delta$ = \textit{drift} minus \textit{basic} at the same level, in F1 points}
+        \figsource{melhor valor de cada doença contornado; $\Delta$ = \textit{drift} menos \textit{basic} no mesmo nível, em pontos de F1}
     \end{frame}
 
-    \begin{frame}{Where Drift Errs: Confusion Matrices (S8)}
+    \begin{frame}{Onde o Drift Erra: Matrizes de Confusão (S8)}
         \begin{center}
-            \resizebox{!}{5.5cm}{\input{figures/confusion_S8.tex}}
+            \resizebox{!}{5.5cm}{\input{figures/matriz_confusao_S8.tex}}
         \end{center}
         \vskip-0.3em
-        {\centering\footnotesize Errors concentrate in \textbf{false positives}; upper GI bleeding has the lowest precision (0.36).\par}
+        {\centering\footnotesize Os erros se concentram em \textbf{falsos positivos}; a HDA tem a menor precisão (0,36).\par}
     \end{frame}
 
-    \begin{frame}{Community Level: Less Decisive Than Search Mode}
+    \begin{frame}{Nível de Comunidade: Menos Decisivo que o Modo de Busca}
         \begin{columns}[c,totalwidth=0.95\textwidth]
             \begin{column}{0.50\textwidth}
                 \centering\small
                 \renewcommand{\arraystretch}{1.2}
                 \begin{tabular}{lccc}
                     \toprule
-                    Mode & Level 1 & Level 2 & $\Delta$ \\
+                    Modo & Nível 1 & Nível 2 & $\Delta$ \\
                     \midrule
-                    \chip{modoBasic}\textit{basic} & 0.681 & 0.689 & +0.008 \\
-                    \chip{modoLocal}\textit{local} & 0.718 & 0.743 & +0.025 \\
-                    \chip{modoDrift}\textit{drift} & 0.745 & 0.798 & +0.053 \\
+                    \chip{modoBasic}\textit{basic} & 0,681 & 0,689 & +0,008 \\
+                    \chip{modoLocal}\textit{local} & 0,718 & 0,743 & +0,025 \\
+                    \chip{modoDrift}\textit{drift} & 0,745 & 0,798 & +0,053 \\
                     \bottomrule
                 \end{tabular}
-                \figsource{macro F1 per community level; \textit{drift} level 2 (S8): 531 valid answers}
+                \figsource{F1 macro por nível de comunidade; \textit{drift} no nível 2 (S8): 531 respostas válidas}
             \end{column}
             \begin{column}{0.48\textwidth}
                 \begin{itemize}
-                    \item Level 2 is slightly better in every mode, by at most 0.053 (\textit{drift})
-                    \item That gap is smaller than the \textit{basic}--\textit{drift} gap at either level (0.064 and 0.109)
-                    \item Within the tested range, the community level matters less than the search mode
+                    \item O nível 2 é um pouco melhor em todos os modos, por no máximo 0,053 (\textit{drift})
+                    \item Essa diferença é menor que a distância entre \textit{basic} e \textit{drift} em qualquer dos níveis (0,064 e 0,109)
+                    \item Na faixa testada, o nível de comunidade pesa menos que o modo de busca
                 \end{itemize}
             \end{column}
         \end{columns}
     \end{frame}
 
-    \begin{frame}{Why Drift Succeeds Where Others Fail}
+    \begin{frame}{Por que o Drift Acerta Onde os Demais Erram}
         \footnotesize
-        \textbf{Group A} ($n=206$): disease present, \textit{drift} (S7 or S8) finds it, most of S1--S4 miss it. \textbf{Group B} ($n=593$): all other disease-present pairs.\par\vskip4pt
+        \textbf{Grupo A} ($n=206$): doença presente, o \textit{drift} (S7 ou S8) a identifica e a maioria de S1 a S4 não. \textbf{Grupo B} ($n=593$): os demais pares com doença presente.\par\vskip4pt
         \renewcommand{\arraystretch}{1.15}
         \begin{tabular}{lp{4.1cm}p{3.6cm}cc}
             \toprule
-            & \textbf{Hypothesis: group A\ldots} & \textbf{Result} & $p$ & \\
+            & \textbf{Hipótese: o grupo A\ldots} & \textbf{Resultado} & $p$ & \\
             \midrule
-            H1 & has longer records & median chars: 6,160 vs.\ 3,230 & $<0.001$ & \tcok\ Confirmed \\
-            H2 & mentions the literal disease term less often & 69.4\% vs.\ 89.4\% & $<0.001$ & \tcok\ Confirmed \\
-            H3 & has more visits & median visits: 2 vs.\ 2 & 0.211 & \tcno\ Refuted \\
-            H4 & more often lacks the canonical entity in the index & 46.6\% vs.\ 45.7\% & 0.887 & \tcno\ Refuted \\
+            H1 & tem prontuários mais longos & mediana de caracteres: 6.160 contra 3.230 & $<0,001$ & \tcok\ Confirmada \\
+            H2 & menciona menos o termo literal da doença & 69,4\% contra 89,4\% & $<0,001$ & \tcok\ Confirmada \\
+            H3 & tem mais atendimentos & mediana de atendimentos: 2 contra 2 & 0,211 & \tcno\ Refutada \\
+            H4 & tem com mais frequência a entidade canônica ausente do índice & 46,6\% contra 45,7\% & 0,887 & \tcno\ Refutada \\
             \bottomrule
         \end{tabular}
         \vskip6pt
-        Evidence is indirect and spread over longer texts -- where \textit{drift}'s iterative search helps; static retrieval fails when the bridging evidence is missing \cite{guo2026}.
+        A evidência é indireta e espalhada por textos mais longos, situação em que a busca iterativa do \textit{drift} ajuda; a recuperação estática falha quando falta a evidência-ponte \cite{guo2026}.
     \end{frame}
 
-    \begin{frame}{Why Drift Fails Where Others Succeed}
+    \begin{frame}{Por que o Drift Erra Onde os Demais Acertam}
         \footnotesize
-        \textbf{Group A} ($n=291$): disease absent, \textit{drift} predicts it (false positive), most of S1--S4 are correct. \textbf{Group B} ($n=3{,}144$): disease absent and \textit{drift} also correct.\par\vskip4pt
+        \textbf{Grupo A} ($n=291$): doença ausente, o \textit{drift} a prevê (falso positivo) e a maioria de S1 a S4 acerta. \textbf{Grupo B} ($n=3.144$): doença ausente e o \textit{drift} também acerta.\par\vskip4pt
         \renewcommand{\arraystretch}{1.15}
         \begin{tabular}{lp{4.1cm}p{3.6cm}cc}
             \toprule
-            & \textbf{Hypothesis} & \textbf{Result} & $p$ & \\
+            & \textbf{Hipótese} & \textbf{Resultado} & $p$ & \\
             \midrule
-            H1 & \textit{drift} justifies the FP with risk/hypothesis language & 13.4\% of group A & -- & \tcweak\ Weak \\
-            H2 & group A has longer records & median chars: 4,307 vs.\ 2,818 & $<0.001$ & \tcok\ Confirmed \\
-            H3 & upper-GI-bleeding FPs contain more lower-GI terms & 8.7\% vs.\ 2.8\% & 0.040 & \tcok\ Confirmed \\
-            H4 & evidence cited by \textit{drift} is not verbatim in the record & 13.8\% of citations & -- & \tcweak\ Weak \\
+            H1 & o \textit{drift} justifica o falso positivo com linguagem de risco ou hipótese & 13,4\% do grupo A & -- & \tcweak\ Fraca \\
+            H2 & o grupo A tem prontuários mais longos & mediana de caracteres: 4.307 contra 2.818 & $<0,001$ & \tcok\ Confirmada \\
+            H3 & os falsos positivos de HDA contêm mais termos de sangramento baixo & 8,7\% contra 2,8\% & 0,040 & \tcok\ Confirmada \\
+            H4 & a evidência citada pelo \textit{drift} não aparece literalmente no prontuário & 13,8\% das citações & -- & \tcweak\ Fraca \\
             \bottomrule
         \end{tabular}
         \vskip4pt
-        {\scriptsize H1 and H4 have no comparison group; they count as relevant above 15\%.}\par\vskip4pt
-        Length helps both hits and false positives; iterative retrieval also surfaces spurious associations \cite{guo2026}.
+        {\scriptsize H1 e H4 não têm grupo de comparação; são consideradas relevantes acima de 15\%.}\par\vskip4pt
+        O tamanho do texto favorece tanto acertos quanto falsos positivos; a recuperação iterativa também traz associações espúrias \cite{guo2026}.
     \end{frame}
 
-    \begin{frame}{Text Length Amplifies Drift's Behaviour}
+    \begin{frame}{O Tamanho do Texto Amplifica o Comportamento do Drift}
         \begin{center}
-            \includegraphics[height=5.0cm]{figures/drift_hits_errors.png}
+            \includegraphics[height=5.0cm]{figures/acertos_erros_drift.png}
         \end{center}
         \vskip-0.3em
         \small
-        Errors have a slightly higher median length, but the distributions overlap widely: length is an \textbf{amplifier}, not an isolated predictor.
+        Os erros têm mediana de tamanho um pouco maior, mas as distribuições se sobrepõem bastante: o tamanho do texto é um \textbf{amplificador}, e não um preditor isolado.
     \end{frame}
 
-    \begin{frame}{Graph Fragmentation Across Communities}
+    \begin{frame}{Fragmentação do Grafo entre Comunidades}
         \begin{columns}[c,totalwidth=0.95\textwidth]
             \begin{column}{0.58\textwidth}
                 \centering
-                \includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{figures/subgraph_patient_A.png}
-                \figsource{patient A (pseudonym), level-1 communities 457 and 460 (entity names as extracted, in Portuguese)}
+                \includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{figures/subgrafo_paciente_A.png}
+                \figsource{paciente A (pseudônimo), comunidades de nível 1 457 e 460}
             \end{column}
             \begin{column}{0.40\textwidth}
                 \small
                 \begin{itemize}
                     \itemsep2pt
-                    \item The same patient's entities fall into different Leiden communities; synonyms of a target disease can be separated from the canonical entity
-                    \item Not an isolated case: median 38 entities and 81 relations per patient, spread over communities equal to 55\% of the entity count
-                    \item On sparse knowledge graphs, Leiden partitions are not reproducible and yield communities of very uneven size \cite{hossain2026}
+                    \item As entidades de um mesmo paciente caem em comunidades de Leiden diferentes; sinônimos de uma doença-alvo podem ficar separados da entidade canônica
+                    \item Não é um caso isolado: mediana de 38 entidades e 81 relações por paciente, espalhadas por um número de comunidades igual a 55\% do número de entidades
+                    \item Em grafos de conhecimento esparsos, a partição de Leiden não é reprodutível e gera comunidades de tamanho muito desigual \cite{hossain2026}
                 \end{itemize}
             \end{column}
         \end{columns}
     \end{frame}
 
-    \begin{frame}{The Three Largest Patient Subgraphs}
+    \begin{frame}{Os Três Maiores Subgrafos de Paciente}
         \begin{center}
-            \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/largest_subgraphs.png}
+            \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/maiores_subgrafos.png}
         \end{center}
         \vskip-0.2em
-        {\centering\footnotesize Each patient's entities are spread over 58 to 63 level-1 communities: fragmentation is structural, not an isolated case.\par}
-        \figsource{patients E--G (pseudonyms), the three largest subgraphs of the sample; no entity labels}
+        {\centering\footnotesize As entidades de cada paciente se espalham por 58 a 63 comunidades de nível 1: a fragmentação é estrutural, e não um caso isolado.\par}
+        \figsource{pacientes E a G (pseudônimos), os três maiores subgrafos da amostra; sem rótulos de entidade}
     \end{frame}
 
-    \begin{frame}{Qualitative Error Patterns (Drift)}
+    \begin{frame}{Padrões Qualitativos de Erro (Drift)}
         \small
         \begin{itemize}
-            \item Textual negation ignored (disease mentioned and explicitly denied, still predicted as present)
-            \item Confusion between a family member's diagnosis and the patient's own
-            \item Confusion between a vaccine-immunity marker and an active infection
-            \item At least one case of citing a lab result that does not appear in the source text
+            \item Negação textual ignorada (doença mencionada e explicitamente negada, mas prevista como presente)
+            \item Confusão entre o diagnóstico de um familiar e o do próprio paciente
+            \item Confusão entre marcador de imunidade vacinal e infecção ativa
+            \item Ao menos um caso de citação de resultado de exame inexistente no texto
         \end{itemize}
         \vskip0.4em
-        {\color{maincolor}\bfseries Explicit negation ignored -- patient B}\par\vskip5pt
+        {\color{maincolor}\bfseries Negação explícita ignorada -- paciente B}\par\vskip5pt
         \begin{columns}[T,totalwidth=\textwidth]
             \begin{column}{0.49\textwidth}
-                \begin{quotecard}[vVerde]{What the record says}``Hipertensão portal \textbf{\color{vVerde!70!black}não-cirrótica}: esquistossomose hepatoesplênica.''\par\vskip3pt
-                {\footnotesize\color{black!55}\emph{non-cirrhotic} portal hypertension, due to schistosomiasis}\end{quotecard}
+                \begin{quotecard}[vVerde]{O que diz o prontuário}``Hipertensão portal \textbf{\color{vVerde!70!black}não-cirrótica}: esquistossomose hepatoesplênica.''\par\vskip3pt
+                {\footnotesize\color{black!55}hipertensão portal \emph{não cirrótica}, causada por esquistossomose}\end{quotecard}
             \end{column}
             \begin{column}{0.49\textwidth}
-                \begin{quotecard}[vVermelho]{What \textit{drift} (S7) answered}``\textbf{\color{vVermelho!80!black}Cirrose hepática}: apresenta hepatomegalia, esplenectomia [...]''\par\vskip3pt
-                {\footnotesize\color{black!55}predicts \emph{cirrhosis} despite the explicit negation}\end{quotecard}
+                \begin{quotecard}[vVermelho]{O que o \textit{drift} (S7) respondeu}``\textbf{\color{vVermelho!80!black}Cirrose hepática}: apresenta hepatomegalia, esplenectomia [...]''\par\vskip3pt
+                {\footnotesize\color{black!55}prevê \emph{cirrose} apesar da negação explícita}\end{quotecard}
             \end{column}
         \end{columns}
     \end{frame}
 
-    \section{Concluding Remarks}
+    \section{Considerações Finais}
 
-    \begin{frame}{Answer to the Research Question}
+    \begin{frame}{Resposta à Pergunta de Pesquisa}
         \begin{itemize}
-            \item GraphRAG, and \textit{drift} in particular, is \textbf{more} suitable the more indirect the evidence supporting a diagnosis
-            \item It is \textbf{less} advantageous -- and can even be counterproductive -- when the disease already has an objective, unambiguous textual marker
+            \item O GraphRAG, e em particular o \textit{drift}, é \textbf{mais} adequado quanto mais indireta for a evidência que sustenta o diagnóstico
+            \item É \textbf{menos} vantajoso, podendo até ser contraproducente, quando a doença já tem um marcador textual objetivo e inequívoco
         \end{itemize}
         \vskip0.3em
-        \centering\footnotesize\ctextbf{Practical implication: the choice of search mode should be guided by the nature of the available textual evidence per class, not assumed generically from one system's aggregate performance}
+        \centering\footnotesize\ctextbf{Implicação prática: a escolha do modo de busca deve ser orientada pela natureza da evidência textual disponível para cada classe, e não assumida a partir do desempenho agregado de um único sistema}
     \end{frame}
 
-    \begin{frame}{Contributions}
+    \begin{frame}{Contribuições}
         \small
         \begin{itemize}
-            \item Systematic evaluation of GraphRAG on real Brazilian-Portuguese clinical records, with manually annotated ground truth
-            \item A sample/ground-truth construction funnel for unevenly prevalent classes
-            \item Statistical characterization of \textit{drift}'s success/failure mechanisms, confirming the GI-bleeding anatomical confusion
-            \item A qualitative error taxonomy with concrete cases
-            \item Reusable scripts/pipeline for the full evaluation, from sample screening to statistical and qualitative analysis
+            \item Avaliação sistemática do GraphRAG sobre prontuários clínicos reais em português, com rótulos de referência anotados manualmente
+            \item Um funil de construção da amostra e dos rótulos de referência para classes com prevalência desigual
+            \item Caracterização estatística dos mecanismos de acerto e erro do \textit{drift}, com a confirmação da confusão anatômica na HDA
+            \item Uma taxonomia qualitativa de erros, com casos concretos
+            \item \textit{Scripts} e \textit{pipeline} reutilizáveis para toda a avaliação, da triagem da amostra à análise estatística e qualitativa
         \end{itemize}
     \end{frame}
 
-    \begin{frame}{Limitations}
+    \begin{frame}{Limitações}
         \small
         \begin{itemize}
             \itemsep3pt
-            \item Spontaneous bacterial peritonitis: only 2 positive cases
-            \item Single annotator: inter-annotator agreement not measured
-            \item Non-random, screening-enriched sample -- and only LLM-confirmed candidates entered the expansion, so diseases the screening missed are under-represented and measured recall may be \textbf{overestimated}
-            \item No reliable results for \textit{global} mode (S5/S6): dynamic community selection made too many calls
-            \item A single Leiden partition, not reproducible on sparse graphs \cite{hossain2026}
+            \item Peritonite bacteriana espontânea: apenas 2 casos positivos
+            \item Anotador único: a concordância entre anotadores não foi medida
+            \item Amostra não aleatória, enriquecida pela triagem; como só os candidatos confirmados pelo LLM entraram na expansão, doenças não reconhecidas pela triagem estão sub-representadas, e a revocação medida pode estar \textbf{superestimada}
+            \item Sem resultados confiáveis para o modo \textit{global} (S5 e S6): a seleção dinâmica de comunidades gerou chamadas demais
+            \item Uma única partição de Leiden, não reprodutível em grafos esparsos \cite{hossain2026}
         \end{itemize}
     \end{frame}
 
-    \begin{frame}{Future Work}
+    \begin{frame}{Trabalhos Futuros}
         \begin{columns}[c,totalwidth=0.95\textwidth]
             \begin{column}{0.54\textwidth}
                 \footnotesize
                 \begin{itemize}
                     \itemsep2pt
-                    \item Reduce upper-GI-bleeding false positives (contrastive examples; larger or clinical LLMs)
-                    \item Evaluate \textit{global} mode without the excessive call volume
-                    \item Explicit rules for hepatitis B/C false positives (vaccine immunity vs.\ active infection)
-                    \item Grouping beyond pure topology: attributed communities \cite{wang2026archrag}, entity normalization to a clinical vocabulary \cite{wang2026}, patient-centred communities
-                    \item One patient entity per record \cite{ye2026}; deterministic $k$-core hierarchies \cite{hossain2026}
-                    \item A second annotator; replication in other institutions
+                    \item Reduzir os falsos positivos de HDA (exemplos contrastivos; LLMs maiores ou ajustados ao domínio clínico)
+                    \item Avaliar o modo \textit{global} sem o volume excessivo de chamadas
+                    \item Regras explícitas para os falsos positivos de hepatite B e C (imunidade vacinal contra infecção ativa)
+                    \item Agrupamento além da topologia: comunidades por atributos \cite{wang2026archrag}, normalização das entidades para um vocabulário clínico \cite{wang2026} e comunidades centradas no paciente
+                    \item Uma única entidade de paciente por registro \cite{ye2026}; hierarquias determinísticas por $k$-núcleos \cite{hossain2026}
+                    \item Um segundo anotador; replicação em outras instituições
                 \end{itemize}
             \end{column}
             \begin{column}{0.46\textwidth}

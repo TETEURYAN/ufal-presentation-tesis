@@ -14,8 +14,15 @@
 % --- package options ---
 % languages
 \newcommand{\tocStr}{Table of Contents}
+\newcommand{\refStr}{References}
+\newcommand{\qaTitleStr}{$\mathcal Q \& \mathcal A$}
 \newcommand{\qaStr}{\textsl{Thank you for listening! \\ Your feedback will be highly appreciated!}}
 
+\DeclareOption{pt}{
+    \renewcommand{\tocStr}{Sumário}
+    \renewcommand{\refStr}{Referências}
+    \renewcommand{\qaStr}{\textsl{Obrigado pela atenção! \\ Perguntas e comentários são bem-vindos.}}
+}
 \DeclareOption{en}{
     \renewcommand{\tocStr}{Table of Contents}
     \renewcommand{\qaStr}{\textsl{Thank you for listening! \\ Your feedback will be highly appreciated!}}
@@ -284,7 +291,7 @@
             \begin{minipage}{\textwidth}
                 \usebeamercolor[fg]{normal text}
                 \centering
-                \Huge $$\mathcal Q \& \mathcal A$$
+                {\Huge \qaTitleStr\par}\vskip0.6em
                 \Large \qaStr
             \end{minipage}
         \end{frame}
@@ -293,11 +300,11 @@
 
 % bibliography page
 \newcommand{\bibliographpage}{
-    \section{References}
+    \section{\refStr}
 
     \begingroup
     \themecolor{colorbg}
-    \begin{frame}[allowframebreaks]{References}{\,}
+    \begin{frame}[allowframebreaks]{\refStr}{\,}
         \tiny
         \printbibliography[heading=none]
     \end{frame}

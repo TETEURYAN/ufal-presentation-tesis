@@ -1,4 +1,4 @@
-% English version of Figure 3.9 of the thesis: the four GraphRAG search modes
+% Figura 3.9 da tese: os quatro modos de busca do GraphRAG
 \begin{tikzpicture}[
   font=\footnotesize,
   q/.style={draw=black!45, line width=0.4pt, rounded corners=2pt, fill=vNeutro!55, minimum width=13mm, minimum height=7mm, align=center},
@@ -10,15 +10,15 @@
   arr/.style={-{Latex[length=1.6mm]}, black!65}
 ]
 \node[lbl, text=modoBasic!85!black] at (-3.3,0) {\textbf{basic}};
-\node[q] (qb) at (-1.4,0) {query};
+\node[q] (qb) at (-1.4,0) {consulta};
 \node[ch] (b1) at (1.9,0.5) {};
 \node[ch] (b2) at (1.9,0.0) {};
 \node[ch] (b3) at (1.9,-0.5) {};
 \draw[arr] (qb) -- (b2);
-\node[note] at (3.1,0) {text units by vector similarity};
+\node[note] at (3.1,0) {unidades de texto por similaridade vetorial};
 
 \node[lbl, text=modoLocal!85!black] at (-3.3,-2) {\textbf{local}};
-\node[q] (ql) at (-1.4,-2) {query};
+\node[q] (ql) at (-1.4,-2) {consulta};
 \node[ent] (c) at (1.9,-2) {};
 \node[ent] (n1) at (1.0,-1.4) {};
 \node[ent] (n2) at (2.8,-1.4) {};
@@ -26,24 +26,24 @@
 \node[ent] (n4) at (2.8,-2.6) {};
 \draw (c)--(n1) (c)--(n2) (c)--(n3) (c)--(n4);
 \draw[arr] (ql) -- (c);
-\node[note] at (3.6,-2) {central entity and its neighbourhood};
+\node[note] at (3.6,-2) {entidade central e sua vizinhança};
 
 \node[lbl, text=modoGlobal!85!black] at (-3.3,-4) {\textbf{global}};
-\node[q] (qg) at (-1.4,-4) {query};
+\node[q] (qg) at (-1.4,-4) {consulta};
 \node[sm] (s1) at (1.5,-3.4) {};
 \node[sm] (s2) at (1.5,-4.0) {};
 \node[sm] (s3) at (1.5,-4.6) {};
 \node[draw=modoGlobal!75!black, line width=0.4pt, fill=modoGlobal!10, rounded corners=2pt, minimum height=6mm] (red) at (3.4,-4) {\textit{reduce}};
 \draw[arr] (qg) -- (s1); \draw[arr] (qg) -- (s2); \draw[arr] (qg) -- (s3);
 \draw[arr] (s1) -- (red); \draw[arr] (s2) -- (red); \draw[arr] (s3) -- (red);
-\node[note] at (4.4,-4) {\textit{map-reduce} over community reports};
+\node[note] at (4.4,-4) {\textit{map-reduce} sobre resumos de comunidade};
 
 \node[lbl, text=modoDrift!85!black] at (-3.3,-6) {\textbf{drift}};
-\node[q] (qd) at (-1.4,-6) {query};
-\node[sm, draw=modoDrift!75!black, fill=modoDrift!25] (ds) at (1.5,-6) {reports};
+\node[q] (qd) at (-1.4,-6) {consulta};
+\node[sm, draw=modoDrift!75!black, fill=modoDrift!25] (ds) at (1.5,-6) {resumos};
 \node[ent, draw=modoDrift!75!black, fill=modoDrift!25] (de) at (3.5,-6) {};
 \draw[arr] (qd) -- (ds);
 \draw[arr, bend left=30] (ds) to (de);
 \draw[arr, bend left=30] (de) to (ds);
-\node[note] at (4.4,-6) {global $\leftrightarrow$ local iterations};
+\node[note] at (4.4,-6) {iterações global $\leftrightarrow$ local};
 \end{tikzpicture}
