@@ -44,6 +44,10 @@
   borderline north={2.5pt}{0pt}{#1}, left=8pt, right=8pt, top=7pt, bottom=7pt, equal height group=gaps,
   fontupper=\small\raggedright\color{black!80},
   title={#2}, attach title to upper={\par\vskip4pt}, fonttitle=\bfseries\color{#1}}
+\newtcolorbox{usecard}[2][maincolor]{enhanced, colback=#1!7, colframe=#1!7, boxrule=0pt, arc=3pt,
+  borderline north={2.5pt}{0pt}{#1}, left=8pt, right=8pt, top=6pt, bottom=6pt, equal height group=usos,
+  fontupper=\small\raggedright\color{black!80},
+  title={#2}, attach title to upper={\par\vskip3pt}, fonttitle=\bfseries\color{#1}}
 \newtcolorbox{quotecard}[2][maincolor]{enhanced, colback=#1!7, colframe=#1!7, boxrule=0pt, arc=3pt,
   borderline north={2.5pt}{0pt}{#1}, left=8pt, right=8pt, top=7pt, bottom=7pt, equal height group=quotes,
   fontupper=\small\raggedright\color{black!80},
@@ -107,6 +111,25 @@ Dezembro de 2026
         \end{columns}
     \end{frame}
 
+    \begin{frame}{Por que Identificar Doenças nos Prontuários?}
+        \small
+        Saber, de forma automática, quais doenças estão documentadas em cada prontuário transforma texto livre em dado utilizável:\par\vskip3pt
+        \begin{columns}[T,totalwidth=\textwidth]
+            \begin{column}{0.49\textwidth}
+                \begin{usecard}{Pesquisa clínica}Montar coortes retrospectivas e estudar a progressão das doenças com dados do mundo real, sem revisar cada prontuário à mão\end{usecard}
+                \vskip2pt
+                \begin{usecard}{Vigilância em saúde}A informação extraída do texto livre melhora a detecção de casos em relação ao uso exclusivo de dados codificados \cite{ford2016}\end{usecard}
+            \end{column}
+            \begin{column}{0.49\textwidth}
+                \begin{usecard}{Ensaios clínicos}Triagem dos pacientes elegíveis: com LLMs, o tempo de triagem caiu 42,6\% \cite{jin2024}\end{usecard}
+                \vskip2pt
+                \begin{usecard}{Casos não diagnosticados}O PLN aplicado a prontuários identificou em larga escala pacientes com esteatose hepática sem diagnóstico registrado \cite{schneider2023}\end{usecard}
+            \end{column}
+        \end{columns}
+        \vskip3pt
+        \centering\footnotesize\ctextbf{Identificar as doenças de cada paciente é o primeiro passo para acompanhar a sua evolução ao longo do tempo}
+    \end{frame}
+
     \begin{frame}{As Oito Doenças Avaliadas}
         \centering
         \disease{a_esteatose}{(a) Esteatose hepática}\hspace{0.035\textwidth}
@@ -137,75 +160,6 @@ Dezembro de 2026
         \centering\footnotesize\ctextbf{Lacuna: em saúde, o GraphRAG foi avaliado com prontuários sintéticos, perguntas e respostas médicas ou predição de desfechos \cite{baptista2025,wu2025,kare2025}, e ainda não na identificação de doenças em prontuários reais em português, nem com a comparação entre seus modos de busca e níveis de comunidade}
     \end{frame}
 
-    \begin{frame}{Fundamentos: Modelos de Linguagem de Grande Porte}
-        \begin{columns}[c,totalwidth=0.95\textwidth]
-            \begin{column}{0.36\textwidth}
-                \centering
-                \includegraphics[height=0.70\textheight]{figures/transformer.png}
-                \figsource{\textcite{vaswani2017}}
-            \end{column}
-            \begin{column}{0.62\textwidth}
-                \small
-                \begin{itemize}
-                    \itemsep3pt
-                    \item Baseados no \textbf{Transformer}: camadas empilhadas de autoatenção e \textit{feed-forward}, processadas em paralelo sobre a sequência \cite{vaswani2017}
-                    \item Conhecimento \textbf{paramétrico}: fixado nos pesos e atualizado só por novo treinamento
-                    \item \textbf{Alucinação}: conteúdo fluente, mas sem respaldo \cite{ji2023}; ao propor tratamentos para casos fictícios de câncer avançado, quatro LLMs obtiveram F1 de apenas 0,04 a 0,19 em relação a um especialista \cite{benary2023}
-                \end{itemize}
-                \vskip0.3em
-                \centering\footnotesize\ctextbf{Conhecimento externo confiável é pré-requisito para o uso clínico}
-            \end{column}
-        \end{columns}
-    \end{frame}
-
-    \begin{frame}{Fundamentos: Geração Aumentada por Recuperação}
-        \begin{center}
-            \resizebox{!}{0.56\textheight}{\input{figures/rag.tex}}
-            \figsource{com base em \textcite{lewis2020}}
-        \end{center}
-        \small
-        As respostas se apoiam em evidências recuperadas, mas a similaridade vetorial não modela relações entre entidades: perguntas \emph{multi-hop} e sínteses sobre todo o corpus ficam mal atendidas \cite{gao2024,edge2024}.
-    \end{frame}
-
-    \begin{frame}{Fundamentos: Grafos de Conhecimento}
-        \begin{columns}[c,totalwidth=0.95\textwidth]
-            \begin{column}{0.60\textwidth}
-                \centering
-                \resizebox{!}{5.5cm}{\input{figures/grafo_conhecimento.tex}}
-                \figsource{dados fictícios; modelo de dados adaptado de \textcite{neo4j_patient_journey}}
-            \end{column}
-            \begin{column}{0.38\textwidth}
-                \small
-                \begin{itemize}
-                    \itemsep3pt
-                    \item Entidades e relações tipadas e dirigidas: triplas (sujeito, predicado, objeto) \cite{hogan2021}
-                    \item As propriedades guardam data, grau de certeza e \textbf{proveniência}, o que permite rastrear uma conclusão até a sua evidência
-                    \item Construído automaticamente por um LLM (extração de entidades e relações), ao custo de ruído e de entidades duplicadas
-                \end{itemize}
-            \end{column}
-        \end{columns}
-    \end{frame}
-
-    \begin{frame}{Fundamentos: Modos de Busca do GraphRAG}
-        \begin{columns}[c,totalwidth=0.95\textwidth]
-            \begin{column}{0.55\textwidth}
-                \centering
-                \resizebox{\linewidth}{!}{\input{figures/modos_busca.tex}}
-            \end{column}
-            \begin{column}{0.43\textwidth}
-                \small
-                \begin{itemize}
-                    \itemsep2pt
-                    \item Indexação: segmentos $\to$ entidades e relações extraídas por LLM $\to$ hierarquia de comunidades de \textbf{Leiden} \cite{traag2019} $\to$ resumos de comunidade \cite{edge2024}
-                    \item \textcolor{modoBasic}{\textbf{basic}}: RAG vetorial tradicional
-                    \item \textcolor{modoLocal}{\textbf{local}}: entidades e sua vizinhança
-                    \item \textcolor{modoGlobal}{\textbf{global}}: \textit{map-reduce} sobre os resumos de comunidade
-                    \item \textcolor{modoDrift}{\textbf{drift}}: refinamento iterativo global $\leftrightarrow$ local; o mais completo, mas com muito mais chamadas ao LLM
-                \end{itemize}
-            \end{column}
-        \end{columns}
-    \end{frame}
-
     \begin{frame}{Objetivo Geral}
         Avaliar o \textbf{GraphRAG} como classificador multirrótulo de doenças hepáticas em prontuários eletrônicos reais, comparando seus modos de busca e configurações de nível de comunidade.
 
@@ -228,21 +182,137 @@ Dezembro de 2026
 
     \section{Trabalhos Relacionados}
 
-    \begin{frame}{Relevância do Trabalho}
-        \small
-        \begin{itemize}
-            \itemsep1pt
-            \item As doenças hepáticas têm alto impacto em internações e mortalidade, e a literatura aponta a necessidade de medicina de precisão em hepatologia \cite{SABRIE2023350}
-            \item Os prontuários em texto livre seguem subaproveitados: o PLN já extrai informação útil, mas com baixa explicabilidade \cite{omar2025}
-            \item Surgem sistemas de GraphRAG médico \cite{wu2025,wang2026}, mas PLN + grafos de conhecimento + GraphRAG em hepatologia, e estratégias de engenharia de \textit{prompt} para texto clínico em português, ainda são raros \cite{stammers2025}; estudos recentes em português tratam da extração com LLMs, mas não do GraphRAG \cite{jesus2026,pereira2026}
-        \end{itemize}
-        \vskip0.2em
+    \begin{frame}{Trabalhos Relacionados: GraphRAG em Saúde}
+        \footnotesize
+        \renewcommand{\arraystretch}{1.1}
+        \setlength{\tabcolsep}{4pt}
+        \begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.9cm}}
+            \toprule
+            \textbf{Trabalho} & \textbf{Dados e abordagem} & \textbf{Avaliação} & \textbf{Diferença para este trabalho} \\
+            \midrule
+            \textcite{baptista2025} & Prontuários FHIR sintéticos (Synthea); GraphRAG com expansão de um salto & Abrangência e diversidade, julgadas por LLM & Dados reais e rótulos humanos \\
+            ArchEHR-QA \cite{soni2025} & 29 equipes e 75 sistemas respondem perguntas de pacientes com evidências do prontuário & Resposta livre & Classificação multirrótulo \\
+            KARE \cite{kare2025} & Comunidades de Leiden em vários níveis sobre um grafo de conhecimento & Predição de desfechos & Doenças já registradas no texto \\
+            MedGraphRAG \cite{wu2025} & Documentos ligados a fontes médicas; recuperação \textit{top-down} e \textit{bottom-up} & 9 \textit{benchmarks} de perguntas e respostas e 2 de checagem de fatos & Texto clínico real \\
+            \textcite{wang2026} & Grafo de ontologia dupla (medicina chinesa e ocidental) & Até 22,2\% a mais de acurácia que o OG-RAG & Texto clínico real \\
+            \bottomrule
+        \end{tabular}
+        \vskip6pt
+        Fora da saúde, o RAG tradicional superou o GraphRAG na maioria das tarefas com dados corporativos \cite{rakuljic2026}, e modelos de extração e de \textit{embeddings} mais fracos limitaram o GraphRAG em português europeu \cite{esteves2025}.
+    \end{frame}
+
+    \begin{frame}{Trabalhos Relacionados: Extração Clínica com LLMs}
+        \footnotesize
+        \renewcommand{\arraystretch}{1.08}
+        \setlength{\tabcolsep}{4pt}
+        \begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{5.6cm}}
+            \toprule
+            \textbf{Trabalho} & \textbf{Dados e abordagem} & \textbf{Principal resultado} \\
+            \midrule
+            \textcite{jesus2026} & Cinco LLMs extraem dados clínicos de prontuários ambulatoriais em português (cardiologia e infectologia) & Acurácia balanceada de até 0,91; pior em condições pouco documentadas ou ambíguas \\
+            \textcite{pereira2026} & Regras determinísticas, \textit{prompting}, \textit{fine-tuning} e modelos de raciocínio sobre notas clínicas em português & Variáveis simples se resolvem com regras; as ambíguas exigem modelos mais sofisticados, a custo maior \\
+            \textcite{lilli2025} & Laudos reais em italiano, 8 categorias diagnósticas; \textit{zero-shot}, aprendizado em contexto e \textit{fine-tuning} & O aprendizado em contexto supera o \textit{zero-shot}; \textit{prompting} é alternativa quando faltam dados rotulados \\
+            CuraView \cite{ye2026} & GraphRAG para verificar alucinações médicas & O \textit{pipeline} padrão gera grafos granulares demais em prontuários; corrigido com \textit{prompts} adaptados ao domínio \\
+            \bottomrule
+        \end{tabular}
+        \vskip6pt
+        No português clínico, o desempenho depende da natureza da informação a extrair, e não só do modelo. Os três primeiros trabalhos não usam GraphRAG; no CuraView, ele serve à verificação de alucinações, e não à identificação de doenças.
+    \end{frame}
+
+    \begin{frame}{Posicionamento e Lacunas}
+        \footnotesize
+        \centering
+        \renewcommand{\arraystretch}{1.12}
+        \begin{tabular}{lccccc}
+            \toprule
+            & \textbf{GraphRAG} & \shortstack{\textbf{Prontuários}\\\textbf{reais}} & \textbf{Português} & \shortstack{\textbf{Identifica}\\\textbf{doenças}} & \shortstack{\textbf{Compara modos}\\\textbf{e níveis}} \\
+            \midrule
+            Baptista e Garcia (2025) & \tcok & \tcno & \tcno & \tcno & \tcno \\
+            KARE (2025) & \tcok & \tcok & \tcno & \tcno & \tcno \\
+            MedGraphRAG (2025) & \tcok & \tcno & \tcno & \tcno & \tcno \\
+            Jesus et al. (2026) & \tcno & \tcok & \tcok & \tcok & \tcno \\
+            Lilli et al. (2025) & \tcno & \tcok & \tcno & \tcok & \tcno \\
+            \rowcolor{maincolor!8}\textbf{Este trabalho} & \tcok & \tcok & \tcok & \tcok & \tcok \\
+            \bottomrule
+        \end{tabular}
+        \par\vskip8pt\raggedright
         \begin{columns}[T,totalwidth=\textwidth]
             \begin{column}{0.49\textwidth}
                 \begin{gapcard}{Lacuna 1 $\cdot$ Avaliação}Avaliação sistemática dos modos de busca do GraphRAG sobre texto clínico real em português, com rótulos de referência humanos\end{gapcard}
             \end{column}
             \begin{column}{0.49\textwidth}
                 \begin{gapcard}{Lacuna 2 $\cdot$ Explicação}Caracterização estatística e qualitativa de por que cada modo de busca acerta ou erra, por doença\end{gapcard}
+            \end{column}
+        \end{columns}
+    \end{frame}
+
+    \section{Fundamentação Teórica}
+
+    \begin{frame}{Modelos de Linguagem de Grande Porte}
+        \begin{columns}[c,totalwidth=0.95\textwidth]
+            \begin{column}{0.36\textwidth}
+                \centering
+                \includegraphics[height=0.70\textheight]{figures/transformer.png}
+                \figsource{\textcite{vaswani2017}}
+            \end{column}
+            \begin{column}{0.62\textwidth}
+                \small
+                \begin{itemize}
+                    \itemsep3pt
+                    \item Baseados no \textbf{Transformer}: camadas empilhadas de autoatenção e \textit{feed-forward}, processadas em paralelo sobre a sequência \cite{vaswani2017}
+                    \item Conhecimento \textbf{paramétrico}: fixado nos pesos e atualizado só por novo treinamento
+                    \item \textbf{Alucinação}: conteúdo fluente, mas sem respaldo \cite{ji2023}; ao propor tratamentos para casos fictícios de câncer avançado, quatro LLMs obtiveram F1 de apenas 0,04 a 0,19 em relação a um especialista \cite{benary2023}
+                \end{itemize}
+                \vskip0.3em
+                \centering\footnotesize\ctextbf{Conhecimento externo confiável é pré-requisito para o uso clínico}
+            \end{column}
+        \end{columns}
+    \end{frame}
+
+    \begin{frame}{Geração Aumentada por Recuperação}
+        \begin{center}
+            \resizebox{!}{0.56\textheight}{\input{figures/rag.tex}}
+            \figsource{com base em \textcite{lewis2020}}
+        \end{center}
+        \small
+        As respostas se apoiam em evidências recuperadas, mas a similaridade vetorial não modela relações entre entidades: perguntas \emph{multi-hop} e sínteses sobre todo o corpus ficam mal atendidas \cite{gao2024,edge2024}.
+    \end{frame}
+
+    \begin{frame}{Grafos de Conhecimento}
+        \begin{columns}[c,totalwidth=0.95\textwidth]
+            \begin{column}{0.60\textwidth}
+                \centering
+                \resizebox{!}{5.5cm}{\input{figures/grafo_conhecimento.tex}}
+                \figsource{dados fictícios; modelo de dados adaptado de \textcite{neo4j_patient_journey}}
+            \end{column}
+            \begin{column}{0.38\textwidth}
+                \small
+                \begin{itemize}
+                    \itemsep3pt
+                    \item Entidades e relações tipadas e dirigidas: triplas (sujeito, predicado, objeto) \cite{hogan2021}
+                    \item As propriedades guardam data, grau de certeza e \textbf{proveniência}, o que permite rastrear uma conclusão até a sua evidência
+                    \item Construído automaticamente por um LLM (extração de entidades e relações), ao custo de ruído e de entidades duplicadas
+                \end{itemize}
+            \end{column}
+        \end{columns}
+    \end{frame}
+
+    \begin{frame}{Modos de Busca do GraphRAG}
+        \begin{columns}[c,totalwidth=0.95\textwidth]
+            \begin{column}{0.55\textwidth}
+                \centering
+                \resizebox{\linewidth}{!}{\input{figures/modos_busca.tex}}
+            \end{column}
+            \begin{column}{0.43\textwidth}
+                \small
+                \begin{itemize}
+                    \itemsep2pt
+                    \item Indexação: segmentos $\to$ entidades e relações extraídas por LLM $\to$ hierarquia de comunidades de \textbf{Leiden} \cite{traag2019} $\to$ resumos de comunidade \cite{edge2024}
+                    \item \textcolor{modoBasic}{\textbf{basic}}: RAG vetorial tradicional
+                    \item \textcolor{modoLocal}{\textbf{local}}: entidades e sua vizinhança
+                    \item \textcolor{modoGlobal}{\textbf{global}}: \textit{map-reduce} sobre os resumos de comunidade
+                    \item \textcolor{modoDrift}{\textbf{drift}}: refinamento iterativo global $\leftrightarrow$ local; o mais completo, mas com muito mais chamadas ao LLM
+                \end{itemize}
             \end{column}
         \end{columns}
     \end{frame}
@@ -456,13 +526,12 @@ Dezembro de 2026
 
     \section{Considerações Finais}
 
-    \begin{frame}{Resposta à Pergunta de Pesquisa}
-        \begin{itemize}
-            \item O GraphRAG, e em particular o \textit{drift}, é \textbf{mais} adequado quanto mais indireta for a evidência que sustenta o diagnóstico
-            \item É \textbf{menos} vantajoso, podendo até ser contraproducente, quando a doença já tem um marcador textual objetivo e inequívoco
-        \end{itemize}
-        \vskip0.3em
-        \centering\footnotesize\ctextbf{Implicação prática: a escolha do modo de busca deve ser orientada pela natureza da evidência textual disponível para cada classe, e não assumida a partir do desempenho agregado de um único sistema}
+    \begin{frame}{Respostas às Perguntas de Pesquisa}
+        \begin{rqcard}{1}\footnotesize\textbf{Sumarização do contexto.} Os resumos de comunidade, de onde parte o \textit{drift}, ampliam a cobertura: revocação de cerca de 95\% e ganho de 18 a 23 pontos de F1 em cirrose e hipertensão portal, onde a evidência está dispersa. O custo é a precisão: a sumarização também traz associações espúrias, que viram falsos positivos.\end{rqcard}
+        \begin{rqcard}{2}\footnotesize\textbf{Modo de busca e granularidade.} O modo de busca é o fator decisivo (F1 macro de 0,681 a 0,798). A granularidade pesa menos: a maior diferença entre os níveis 1 e 2 (0,053) é menor que a distância entre \textit{basic} e \textit{drift} em qualquer dos níveis.\end{rqcard}
+        \begin{rqcard}{3}\footnotesize\textbf{Limitações.} Na precisão: negação ignorada, diagnóstico de familiar atribuído ao paciente, marcador vacinal lido como infecção e citação de evidência inexistente. Na relevância: as entidades de um paciente se fragmentam entre comunidades, e a partição de Leiden não é reprodutível. No custo: o modo \textit{global} não pôde ser concluído.\end{rqcard}
+        \vskip2pt
+        \centering\footnotesize\ctextbf{O \textit{drift} é mais adequado quanto mais indireta for a evidência: a escolha do modo de busca deve seguir a natureza da evidência de cada doença}
     \end{frame}
 
     \begin{frame}{Contribuições}
